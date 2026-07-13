@@ -19,7 +19,7 @@ Create it with `Linear:save_issue` as a plain issue without a Linear template, t
 
 - Project: `ceo`
 - Team: `linear-integration-demo`
-- Assignee: `giacomo.piccinini`
+- Assignee: `hoyt.emerson`
 - Priority: medium
 - Status: `Todo`
 

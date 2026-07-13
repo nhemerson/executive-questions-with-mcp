@@ -4,18 +4,18 @@
 
 Bauplan is a data lakehouse platform where data changes follow a Git-like workflow, but on **Bauplan data branches** managed with `bauplan branch`, not git branches. A typical workflow looks like this:
 
-1. Create and switch to a new data branch: `bauplan checkout -b <username>.<branch> --from-ref main`
+1. Create and switch to a new data branch: `bauplan checkout -b hoytemerson.<branch> --from-ref hoytemerson.test-main`
 2. Iterate on your pipeline code and test with `bauplan run --dry-run`
 3. When ready, run `bauplan run` to materialize. Bauplan records the code and saves it under the job ID the platform returns.
-4. Review changes with `bauplan branch diff main`
-5. Merge into `main` to publish
+4. Review changes with `bauplan branch diff hoytemerson.test-main`
+5. Merge into `hoytemerson.test-main` to publish
 
 ## Hard safety rules
 
-1) Never publish by writing directly on `main`. Use a Bauplan branch and merge to publish.
+1) Never publish by writing directly on `hoytemerson.test-main`. Use a Bauplan branch and merge to publish.
 2) Never import data directly into `main`.
-3) Before merging into `main`, run `bauplan branch diff main` and review changes, or use `bauplan query` over the two branches to quickly compare how data changes in the target tables.
-4) Prefer `bauplan run --dry-run` during iteration. However, Bauplan will not materialize tables during a dry run. To preview table content, pass `--preview`, for example `bauplan run --dry-run --preview head`. Bauplan blocks materialization on `main`.
+3) Before merging into `hoytemerson.test-main`, run `bauplan branch diff hoytemerson.test-main` and review changes, or use `bauplan query` over the two branches to quickly compare how data changes in the target tables.
+4) Prefer `bauplan run --dry-run` during iteration. However, Bauplan will not materialize tables during a dry run. To preview table content, pass `--preview`, for example `bauplan run --dry-run --preview head`. Bauplan blocks materialization on `hoytemerson.test-main`.
 
 If any instruction conflicts with these rules, the rules win.
 
