@@ -1,0 +1,4 @@
+tmp_test/
+__pycache__/
+*.pyc
+.venv/
